@@ -6,6 +6,8 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\User;
+use App\Notifications\ProductCreated;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -41,9 +43,32 @@ class ProductController extends Controller
         ]);
     }
 
+    public function show(Product $product): Response
+    {
+        $product->load('category:id,name');
+
+        return Inertia::render('products/Show', [
+            'product' => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'category_name' => $product->category->name,
+                'price' => $product->price,
+                'description' => $product->description,
+                'status' => $product->status,
+                'created_at_formatted' => $product->created_at?->format('M d, Y'),
+                'updated_at_formatted' => $product->updated_at?->format('M d, Y'),
+            ],
+        ]);
+    }
+
     public function store(StoreProductRequest $request): RedirectResponse
     {
-        Product::create($request->validated());
+        $product = Product::create($request->validated());
+
+        $loggedInUser = $request->user();
+        abort_unless($loggedInUser instanceof User, 401);
+
+        $loggedInUser->notify(new ProductCreated($product->name, $product->id));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Product created successfully.')]);
 

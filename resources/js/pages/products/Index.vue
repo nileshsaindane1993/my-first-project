@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { PackagePlus, Pencil, Trash2 } from '@lucide/vue';
+import { Eye, PackagePlus, Pencil, Trash2 } from '@lucide/vue';
 import Pagination from '@/components/Pagination.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -119,6 +119,18 @@ defineOptions({
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex justify-end gap-2">
+                                    <Button
+                                        variant="outline"
+                                        size="icon"
+                                        as-child
+                                    >
+                                        <Link
+                                            :href="`/products/${product.id}`"
+                                            :aria-label="`View ${product.name}`"
+                                        >
+                                            <Eye class="h-4 w-4" />
+                                        </Link>
+                                    </Button>
                                     <Button
                                         variant="outline"
                                         size="icon"

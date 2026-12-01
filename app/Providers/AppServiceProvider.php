@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use InertiaUI\Notifications\Announcement;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +25,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // Announcement::make('Scheduled maintenance on Sunday')
+        //     ->body('The app is read-only from 02:00 to 03:00 UTC.')
+        //     ->action('Status page', '/status')
+        //     ->expiresAt(now()->next('Monday'))
+        //     ->publish();
     }
 
     /**

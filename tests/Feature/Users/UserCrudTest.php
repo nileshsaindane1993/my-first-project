@@ -60,6 +60,17 @@ class UserCrudTest extends TestCase
 
         $user = User::where('email', 'alice@example.com')->firstOrFail();
 
+        $this->assertDatabaseHas('inbox_notifications', [
+            'notifiable_type' => User::class,
+            'notifiable_id' => $admin->id,
+            'type' => \App\Notifications\UserCreated::class,
+        ]);
+        $this->assertDatabaseMissing('inbox_notifications', [
+            'notifiable_type' => User::class,
+            'notifiable_id' => $user->id,
+            'type' => \App\Notifications\UserCreated::class,
+        ]);
+
         $this->put(route('users.update', $user), [
             'name' => 'Alice Updated',
             'email' => 'alice.updated@example.com',

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Models\User;
+use App\Notifications\CategoryCreated;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -37,7 +39,12 @@ class CategoryController extends Controller
 
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
-        Category::create($request->validated());
+        $category = Category::create($request->validated());
+
+        // Notify the user about the category creation
+        $notifiable = $request->user();
+        abort_unless($notifiable instanceof User, 401);
+        $notifiable->notify(new CategoryCreated($category->name, $category->id));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Category created successfully.')]);
 

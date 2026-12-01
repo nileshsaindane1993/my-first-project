@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class CatalogCrudTest extends TestCase
@@ -38,6 +39,16 @@ class CatalogCrudTest extends TestCase
         $this->get(route('categories.edit', $category))->assertOk();
         $this->get(route('products.index'))->assertOk();
         $this->get(route('products.create'))->assertOk();
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('products/Show')
+                ->where('product.id', $product->id)
+                ->where('product.name', 'Headphones')
+                ->where('product.category_name', 'Electronics')
+                ->where('product.price', 49.99)
+                ->where('product.status', true),
+            );
         $this->get(route('products.edit', $product))->assertOk();
     }
 

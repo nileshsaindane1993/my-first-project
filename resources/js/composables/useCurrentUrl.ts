@@ -62,7 +62,24 @@ export function useCurrentUrl(): UseCurrentUrlReturn {
         urlToCheck: NonNullable<InertiaLinkProps['href']>,
         currentUrl?: string,
     ) {
-        return isCurrentUrl(urlToCheck, currentUrl, true);
+        const urlString = toUrl(urlToCheck);
+        let parentPath: string;
+
+        try {
+            parentPath = new URL(urlString, 'http://localhost').pathname;
+        } catch {
+            return false;
+        }
+
+        const normalizedParentPath = parentPath.replace(/\/+$/, '') || '/';
+        const pathToCompare = currentUrl ?? currentUrlReactive.value;
+
+        return (
+            pathToCompare === normalizedParentPath ||
+            (normalizedParentPath === '/'
+                ? pathToCompare.startsWith('/')
+                : pathToCompare.startsWith(`${normalizedParentPath}/`))
+        );
     }
 
     function whenCurrentUrl(

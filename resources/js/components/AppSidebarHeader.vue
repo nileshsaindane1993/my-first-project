@@ -3,6 +3,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { BreadcrumbItem } from '@/types';
 import NavUser from './NavUser.vue';
+import { NotificationCenter } from '@inertiaui/notifications-vue'
 
 withDefaults(
     defineProps<{
@@ -25,6 +26,7 @@ withDefaults(
             </template>
         </div>
         <div class="ml-auto flex items-center space-x-2 lg:ml-0 lg:fixed lg:top-4 lg:right-4 lg:z-50">
+            <NotificationCenter href="/notifications" />
             <NavUser />
         </div>
     </header>

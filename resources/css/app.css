@@ -2,8 +2,13 @@
 
 @import 'tw-animate-css';
 
+@import '@inertiaui/notifications-vue/theme.css';
+@import '@inertiaui/notifications-vue/shadcn.css';
+     
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../vendor/inertiaui/notifications/vue/src/**/*.{ts,vue}';
 
 @custom-variant dark (&:is(.dark *));
 

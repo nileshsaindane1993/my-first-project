@@ -5,6 +5,13 @@ import { ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { dashboard } from '@/routes';
 
@@ -27,6 +34,12 @@ const form = ref({
     status: props.product.status,
 });
 const errors = ref<Record<string, string | string[]>>({});
+
+const setCategory = (categoryId: unknown) => {
+    if (typeof categoryId === 'string') {
+        form.value.category_id = Number(categoryId);
+    }
+};
 
 const getError = (key: string) => {
     const value = errors.value[key];
@@ -89,19 +102,23 @@ defineOptions({
 
             <div class="space-y-2">
                 <Label for="category_id">Category</Label>
-                <select
-                    id="category_id"
-                    v-model.number="form.category_id"
-                    class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs"
+                <Select
+                    :model-value="String(form.category_id)"
+                    @update:model-value="setCategory"
                 >
-                    <option
-                        v-for="category in props.categories"
-                        :key="category.id"
-                        :value="category.id"
-                    >
-                        {{ category.name }}
-                    </option>
-                </select>
+                    <SelectTrigger id="category_id" class="w-full">
+                        <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem
+                            v-for="category in props.categories"
+                            :key="category.id"
+                            :value="String(category.id)"
+                        >
+                            {{ category.name }}
+                        </SelectItem>
+                    </SelectContent>
+                </Select>
                 <p v-if="getError('category_id')" class="text-sm text-red-500">
                     {{ getError('category_id') }}
                 </p>

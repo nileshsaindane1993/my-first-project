@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
+import { toast } from '@inertiaui/notifications-vue'
 import type { FlashToast } from '@/types/ui';
 
 export function initializeFlashToast(): void {

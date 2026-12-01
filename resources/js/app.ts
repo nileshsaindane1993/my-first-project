@@ -4,11 +4,19 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
+import { configureEcho, echo } from '@laravel/echo-vue';
+
+configureEcho({
+    broadcaster: 'reverb',
+});
+import { initNotifications } from '@inertiaui/notifications-vue'
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
+initNotifications({ inbox: { echo } })
+
 createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => (title ? `${appName} | ${title}` : `${appName}`),
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':

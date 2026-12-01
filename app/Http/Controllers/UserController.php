@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreateUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
+use App\Notifications\UserCreated;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -47,7 +48,12 @@ class UserController extends Controller
     {
         $data = $request->all();
         $data['password'] = bcrypt($data['password']);
-        User::create($data);
+        $user = User::create($data);
+
+        $notifiable = $request->user();
+        abort_unless($notifiable instanceof User, 401);
+
+        $notifiable->notify(new UserCreated($user->name, $user->id));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('User created successfully.')]);
 
